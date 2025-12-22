@@ -1,0 +1,72 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'io.freefair.lombok' version '9.1.0'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+    id 'com.gluonhq.gluonfx-gradle-plugin' version '1.0.28'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'game.s4mc'
+version = '1.0'
+
+application {
+    mainClass = 'game.s4mc.Launcher'
+}
+
+repositories {
+    mavenCentral()
+}
+
+javafx {
+    version = "25.0.1"
+    modules = [ 'javafx.base', 'javafx.controls' ]
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    // AnnotationsProcessors
+    annotationProcessor 'org.projectlombok:lombok:1.18.42'
+
+    // JavaFX
+    implementation 'com.pixelduke:fxthemes:1.6.0'
+    implementation 'io.github.mkpaz:atlantafx-base:2.1.0'
+
+    // Ikonli
+    implementation 'org.kordamp.ikonli:ikonli-javafx:12.4.0'
+    implementation 'org.kordamp.ikonli:ikonli-materialdesign2-pack:12.4.0'
+
+    // JSOUP
+    implementation 'org.jsoup:jsoup:1.17.2'
+
+    // JSON
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.16.1'
+}
+
+run {
+    List<String> args = new ArrayList<String>() {
+        {
+            // JavaFX flags
+            add("-Dprism.forceUploadingPainter=true")
+            add("-Djavafx.animation.fullspeed=true")
+
+            // Exports
+            add("--add-exports=javafx.graphics/com.sun.javafx.application=ALL-UNNAMED")
+            add("--add-exports=javafx.graphics/com.sun.javafx.tk=ALL-UNNAMED")
+            add("--add-exports=javafx.graphics/com.sun.javafx.tk.quantum=ALL-UNNAMED")
+
+            // Opens
+            add("--add-opens=javafx.graphics/com.sun.javafx.stage=ALL-UNNAMED")
+            add("--add-opens=javafx.graphics/sun.stage=ALL-UNNAMED")
+            add("--add-opens=javafx.graphics/com.sun.glass.ui=ALL-UNNAMED")
+            add("--add-opens=javafx.graphics/javafx.stage=ALL-UNNAMED")
+            add("--add-opens=javafx.controls/javafx.scene.control.skin=ALL-UNNAMED")
+        }
+    }
+
+    applicationDefaultJvmArgs = args
+    jvmArgs = args
+}
