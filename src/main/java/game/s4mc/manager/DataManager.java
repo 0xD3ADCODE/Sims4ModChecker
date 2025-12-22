@@ -155,7 +155,7 @@ public class DataManager {
 
     public String downloadAndSaveImage(String imageUrl) {
         try {
-            URL url = new URI(imageUrl).toURL();
+            URL url = new URI(imageUrl.trim()).toURL();
             String fileName = "web_" + System.currentTimeMillis() + ".png";
             Path dest = Paths.get(COVERS_DIR, fileName);
 
