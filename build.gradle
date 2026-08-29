@@ -3,12 +3,17 @@ plugins {
     id 'application'
     id 'io.freefair.lombok' version '9.1.0'
     id 'org.openjfx.javafxplugin' version '0.1.0'
-    id 'com.gluonhq.gluonfx-gradle-plugin' version '1.0.28'
     id 'com.github.johnrengelman.shadow' version '8.1.1'
 }
 
 group = 'game.s4mc'
-version = '1.0'
+version = '1.1'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(23)
+    }
+}
 
 application {
     mainClass = 'game.s4mc.Launcher'
