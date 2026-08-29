@@ -8,6 +8,7 @@ public class AppUtils {
         return switch (Locale.getDefault().getLanguage()) {
             case "ru" -> "Русский";
             case "uk" -> "Українська";
+            case "ko" -> "한국어";
             default -> "English";
         };
     }
@@ -16,6 +17,7 @@ public class AppUtils {
         return switch (languageName) {
             case "Русский" -> "ru";
             case "Українська" -> "uk";
+            case "한국어" -> "ko";
             default -> "en";
         };
     }

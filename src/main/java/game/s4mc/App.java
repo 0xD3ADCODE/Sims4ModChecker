@@ -35,6 +35,8 @@ import org.kordamp.ikonli.materialdesign2.MaterialDesignP;
 import java.net.URI;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.function.BiConsumer;
 import java.util.prefs.Preferences;
 
@@ -146,6 +148,7 @@ public class App extends Application {
         languageSelector.setMaxWidth(120);
         languageSelector.getItems().addAll(
                 "English",
+                "한국어",
                 "Русский",
                 "Українська"
         );
@@ -222,7 +225,7 @@ public class App extends Application {
                 .thenAccept(remoteVersion -> {
                     Platform.runLater(() -> {
                         if (remoteVersion != null) {
-                            boolean match = remoteVersion.equals(mod.getVersion());
+                            boolean match = VersionChecker.versionsMatch(mod.getVersion(), remoteVersion);
                             mod.setUpToDate(match);
                             if (!match) {
                                 mod.setNewVersion(remoteVersion);
@@ -233,12 +236,17 @@ public class App extends Application {
                     });
                 })
                 .whenComplete((_, _) -> {
-                    try {
-                        Thread.sleep(2000);
-                    } catch (InterruptedException ignored) {
-                    }
-
-                    processNextMod(queue, index + 1, btnControl);
+                    ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor(r -> {
+                        Thread t = new Thread(r, "s4mc-rate-limit");
+                        t.setDaemon(true);
+                        return t;
+                    });
+                    scheduler.schedule(
+                            () -> processNextMod(queue, index + 1, btnControl),
+                            VersionChecker.getRateLimitMs(),
+                            java.util.concurrent.TimeUnit.MILLISECONDS
+                    );
+                    scheduler.shutdown();
                 });
     }
 

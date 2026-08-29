@@ -211,7 +211,7 @@ public class ModListCell extends ListCell<Mod> {
                             if (remoteVersion == null) {
                                 versionBadge.setStyle("-fx-background-color: #f39c12; -fx-background-radius: 20;");
                             } else {
-                                boolean match = remoteVersion.equals(mod.getVersion());
+                                boolean match = VersionChecker.versionsMatch(mod.getVersion(), remoteVersion);
                                 mod.setUpToDate(match);
                                 if (!match) {
                                     mod.setNewVersion(remoteVersion);
